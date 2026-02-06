@@ -1,0 +1,85 @@
+### Admin Reports and Settings - Manual Testing
+### Base URL
+@baseUrl = http://localhost:3000/api/v1
+@adminToken = YOUR_ADMIN_TOKEN_HERE
+
+### 1. Login as Admin (Get Token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### 2. Get Overview Stats
+GET {{baseUrl}}/reports/overview
+Authorization: Bearer {{adminToken}}
+
+### 3. Get Students Report
+GET {{baseUrl}}/reports/students
+Authorization: Bearer {{adminToken}}
+
+### 4. Get Students Report - Filtered by Course
+GET {{baseUrl}}/reports/students?courseId=1
+Authorization: Bearer {{adminToken}}
+
+### 5. Get Students Report - Sorted by Progress
+GET {{baseUrl}}/reports/students?sortBy=progress&sortOrder=desc
+Authorization: Bearer {{adminToken}}
+
+### 6. Get Courses Report
+GET {{baseUrl}}/reports/courses
+Authorization: Bearer {{adminToken}}
+
+### 7. Get Exercises Report
+GET {{baseUrl}}/reports/exercises
+Authorization: Bearer {{adminToken}}
+
+### 8. Export Students Report as CSV
+GET {{baseUrl}}/reports/export?type=students&format=csv
+Authorization: Bearer {{adminToken}}
+
+### 9. Export Students Report as JSON
+GET {{baseUrl}}/reports/export?type=students&format=json
+Authorization: Bearer {{adminToken}}
+
+### 10. Get All Settings
+GET {{baseUrl}}/settings
+Authorization: Bearer {{adminToken}}
+
+### 11. Get Setting by Key
+GET {{baseUrl}}/settings/platform_name
+Authorization: Bearer {{adminToken}}
+
+### 12. Update Multiple Settings
+PUT {{baseUrl}}/settings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "platform_name": "MathLearn Pro",
+  "platform_description": "Advanced Math Learning Platform",
+  "contact_email": "support@mathlearn.com"
+}
+
+### 13. Update Single Setting
+PUT {{baseUrl}}/settings/platform_name
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "value": "MathLearn Academy"
+}
+
+### 14. Test Authorization - Non-Admin User (Should Fail)
+GET {{baseUrl}}/reports/overview
+Authorization: Bearer STUDENT_TOKEN_HERE
+
+### 15. Test Cache - Get Overview Stats Twice (Second should be faster)
+GET {{baseUrl}}/reports/overview
+Authorization: Bearer {{adminToken}}
+
+###
+GET {{baseUrl}}/reports/overview
+Authorization: Bearer {{adminToken}}

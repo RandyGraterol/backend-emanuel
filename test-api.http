@@ -1,0 +1,145 @@
+### Health Check
+GET http://localhost:3000/api/v1/health
+
+### Register New User
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123",
+  "name": "Usuario Test",
+  "role": "estudiante"
+}
+
+### Login Admin
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@mathlearn.com",
+  "password": "admin123"
+}
+
+### Login Profesor
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "profesor@mathlearn.com",
+  "password": "profesor123"
+}
+
+### Login Estudiante
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "estudiante@mathlearn.com",
+  "password": "estudiante123"
+}
+
+### Get Profile (requires token)
+GET http://localhost:3000/api/v1/auth/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Update Profile (requires token)
+PUT http://localhost:3000/api/v1/auth/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "name": "Nombre Actualizado"
+}
+
+### ========================================
+### SETTINGS ENDPOINTS (Admin only)
+### ========================================
+
+### Get All Settings (requires admin token)
+GET http://localhost:3000/api/v1/settings
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Setting by Key (requires admin token)
+GET http://localhost:3000/api/v1/settings/platform_name
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Update Multiple Settings (requires admin token)
+PUT http://localhost:3000/api/v1/settings
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "platform_name": "MathLearn Pro",
+  "platform_description": "Plataforma de aprendizaje de matemáticas actualizada",
+  "max_exercises_per_day": 15
+}
+
+### Update Single Setting by Key (requires admin token)
+PUT http://localhost:3000/api/v1/settings/platform_name
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "value": "MathLearn Academy"
+}
+
+### ============================================================================
+### REPORTS ENDPOINTS (Admin only)
+### ============================================================================
+
+### Get Overview Statistics
+GET http://localhost:3000/api/v1/reports/overview
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Student Reports (all students)
+GET http://localhost:3000/api/v1/reports/students
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Student Reports (filtered by course)
+GET http://localhost:3000/api/v1/reports/students?courseId=COURSE_ID_HERE
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Student Reports (sorted by progress)
+GET http://localhost:3000/api/v1/reports/students?sortBy=progress&order=DESC
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Student Reports (paginated)
+GET http://localhost:3000/api/v1/reports/students?page=1&limit=10
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Course Reports
+GET http://localhost:3000/api/v1/reports/courses
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Course Reports (paginated)
+GET http://localhost:3000/api/v1/reports/courses?page=1&limit=10
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Exercise Reports
+GET http://localhost:3000/api/v1/reports/exercises
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get Exercise Reports (paginated)
+GET http://localhost:3000/api/v1/reports/exercises?page=1&limit=10
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Export Students Report as CSV
+GET http://localhost:3000/api/v1/reports/export?type=students&format=csv
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Export Students Report as JSON
+GET http://localhost:3000/api/v1/reports/export?type=students&format=json
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Export Courses Report as JSON
+GET http://localhost:3000/api/v1/reports/export?type=courses&format=json
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Export Exercises Report as JSON
+GET http://localhost:3000/api/v1/reports/export?type=exercises&format=json
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Export Overview Report as JSON
+GET http://localhost:3000/api/v1/reports/export?type=overview&format=json
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
